@@ -20,8 +20,6 @@
   "vale": {
     "titulo": "Vale de consumo",
     "valor": "$100",
-    "condicion": "Válido en cualquiera de nuestras tiendas.",
-    "numero": "",
-    "vence": ""
+    "condicion": "Válido en cualquiera de nuestras tiendas."
   }
 }

@@ -21,8 +21,7 @@ const edge=(k,a)=>{const P=PTS[k],dx=Math.cos(a),dy=Math.sin(a);let best=0;for(l
 // ---- logo real, vectorizado del vale 2025; (x,y)=centro superior, w=ancho en mm
 const LG=JSON.parse(fs.readFileSync(path.join(__dirname,'logo.json'),'utf8'));
 const logo=(x,y,w,ink)=>{const[a,b,c]=LG.box,s=w/(c-a);return`<path transform="translate(${x-w/2} ${y}) scale(${s.toFixed(5)}) translate(${-a} ${-b})" fill="${ink}" fill-rule="evenodd" d="${LG.d}"/>`};
-const V=D.vale, linea=(t,v)=>`<span class="ln">${t} ${v?`<b>${v}</b>`:'<i></i>'}</span>`;
-const datosVale=()=>`<div class="ctl">${linea('N.º',V.numero)}${linea('Vence',V.vence)}</div>`;
+const V=D.vale;
 const corteH=y=>`<path d="M0 ${y}H148" stroke="#8a8080" stroke-width=".25" stroke-dasharray="1.6 1.2"/>`;
 const svg=(w,h,b)=>`<svg class="bg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm">${b}</svg>`;
 const firmas=()=>`<div class="firmas">${D.firmas.map(f=>`<div>${f}</div>`).join('')}</div>`;
@@ -45,14 +44,14 @@ function vestido(k,p){
   .x{top:${k=='corazon'?'112':'113'}mm;left:${k=='corazon'?'25':'27'}mm;right:${k=='corazon'?'25':'27'}mm;font-size:3.55mm;line-height:1.42;text-wrap:balance}.f{top:${k=='corazon'?'138.5':'135.5'}mm;font-size:3.3mm}
   .firmas{top:150mm;left:48mm;right:48mm;font-size:3.1mm}
   .v{top:164mm;left:21mm;right:21mm;display:flex;align-items:center;gap:5mm;height:29mm;text-align:left}
-  .val{font:400 15.5mm/1 Jost;letter-spacing:-.4mm;color:${C.ink};white-space:nowrap;padding-top:7mm}.det{flex:1;font-size:3.15mm;line-height:1.4}.det h3{font:500 4.1mm/1.25 Jost}`,
+  .val{font:400 15.5mm/1 Jost;letter-spacing:-.4mm;color:${C.ink};white-space:nowrap;padding-top:7mm}.det{flex:1;font-size:3.5mm;line-height:1.45}.det h3{font:500 5mm/1.35 Jost}`,
   html:svg(148,210,`<defs><radialGradient id="g"><stop offset="0" stop-color="#000"/><stop offset=".78" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="148" height="210"><rect width="148" height="210" fill="#fff"/><g fill="url(#g)"><ellipse cx="74" cy="118" rx="56" ry="50"/><ellipse cx="74" cy="79" rx="47" ry="13"/><ellipse cx="74" cy="146" rx="58" ry="17"/><ellipse cx="74" cy="178" rx="72" ry="21"/><ellipse cx="74" cy="178" rx="68" ry="20"/></g></mask></defs>
    <path d="${outline}" fill="${C.fill}"/><g mask="url(#k)" fill="none" stroke="${C.ln}">${lines}</g>
    <path d="${outline}" fill="none" stroke="${C.ln}" stroke-width=".35"/><g fill="${C.ln}">${sp}</g>
    <path d="${bod}" fill="${C.body}" stroke="${C.ln}" stroke-width=".35"/><g fill="none" stroke="${C.ln}" stroke-width=".2">${bon}</g>
    <path d="${shape(k,cx,wy,3.4)}" fill="${C.ink}"/>${logo(cx,9,27,ROJO)}${logo(37.5,168,21,ROJO)}${corteH(cut)}`)+
    `<div class="t">${p.titulo}</div><div class="m">${p.motivo}</div><div class="a">Reconocimiento 2026 para</div><div class="n fit">${p.nombre}</div><div class="x">${p.texto}</div><div class="f">${D.fecha}</div>${firmas()}
-   <div class="v"><div class="val">${V.valor}</div><div class="det"><h3>${V.titulo}</h3>${p.titulo} 2026: ${p.nombre}<br>${V.condicion}${datosVale()}</div></div>`}}
+   <div class="v"><div class="val">${V.valor}</div><div class="det"><h3>${V.titulo}</h3>${p.titulo} 2026: ${p.nombre}<br>${V.condicion}</div></div>`}}
 
 // ================= 2 · DESTELLO: panel oscuro con rayos; talón con bloque de valor
 function destello(k,p){
@@ -65,11 +64,11 @@ function destello(k,p){
   .f{top:${k=='corazon'?'133':'130.5'}mm;font-size:2.9mm}.firmas{top:151mm;left:48mm;right:48mm;font-size:2.9mm;color:${C.bg}}
   .v{top:167mm;left:6mm;right:6mm;height:37mm;display:flex;color:${C.bg};text-align:left;border:.35mm solid ${C.bg}}
   .val{width:58mm;background:${C.bg};color:${au};font:400 16mm/1 Bodoni;display:flex;flex-direction:column;gap:2mm;align-items:center;justify-content:center}
-  .det{flex:1;padding:0 6mm;font-size:2.85mm;line-height:1.5;display:flex;flex-direction:column;justify-content:center}.det h3{font:italic 400 5.4mm/1.35 Bodoni}`,
+  .det{flex:1;padding:0 6mm;font-size:3mm;line-height:1.6;display:flex;flex-direction:column;justify-content:center}.det h3{font:italic 400 6.4mm/1.5 Bodoni}`,
   html:svg(148,210,`<rect x="6" y="6" width="136" height="${k=='corazon'?'134':'131'}" fill="${C.bg}"/><g stroke="${au}" stroke-linecap="round">${r}</g><path d="${shape(k,cx,cy,S)}" fill="${au}"/>
    <text x="${cx}" y="${cy+1.3}" text-anchor="middle" font-family="Bodoni" font-size="${k=='estrella'?3.5:4.6}" fill="${C.bg}">2026</text>${logo(24,12,24,iv)}${corteH(cut)}`)+
    `<div class="t">${p.titulo}</div><div class="m">${p.motivo}</div><div class="n fit">${p.nombre}</div><div class="x">${p.texto}</div><div class="f">${D.fecha}</div>${firmas()}
-   <div class="v"><div class="val"><svg viewBox="0 0 24 6" style="width:24mm;height:6mm">${logo(12,0,24,iv)}</svg>${V.valor}</div><div class="det"><h3>${V.titulo}</h3><div>${p.titulo} 2026<br>${p.nombre}<br>${V.condicion}</div>${datosVale()}</div></div>`}}
+   <div class="v"><div class="val"><svg viewBox="0 0 24 6" style="width:24mm;height:6mm">${logo(12,0,24,iv)}</svg>${V.valor}</div><div class="det"><h3>${V.titulo}</h3><div>${p.titulo} 2026<br>${p.nombre}<br>${V.condicion}</div></div></div>`}}
 
 // ================= 3 · BORDADO: horizontal, el hilo cose el diploma con el vale
 function bordado(k,p){
@@ -84,8 +83,8 @@ function bordado(k,p){
   .a{left:64mm;top:51.5mm;font-size:3.4mm}.n{left:64mm;right:63mm;top:57mm;font:italic 400 9.4mm/1.25 Fraunces}
   .x{left:64mm;right:64mm;top:80.5mm;font-size:3.45mm;line-height:1.48}.f{left:64mm;top:${k=='corazon'?'116':'109'}mm;font-size:3.3mm}
   .firmas{top:131mm;left:64mm;right:92mm;font-size:3.1mm}
-  .v{left:157mm;right:7mm;top:17mm;bottom:9mm;font-size:3.1mm;line-height:1.45}
-  .v h3{position:absolute;top:13.5mm;font:400 5.4mm/1.2 Fraunces;color:${C.tx}}.val{position:absolute;top:33mm;font:400 17mm/1.1 Fraunces;color:${C.tx}}.det{position:absolute;top:65mm;left:0;right:0}.ctl{flex-direction:column;gap:3.5mm!important;margin-top:6mm!important}`,
+  .v{left:157mm;right:7mm;top:17mm;bottom:9mm;font-size:3.45mm;line-height:1.48}
+  .v h3{position:absolute;top:13.5mm;font:400 5.4mm/1.2 Fraunces;color:${C.tx}}.val{position:absolute;top:33mm;font:400 17mm/1.1 Fraunces;color:${C.tx}}.det{position:absolute;top:65mm;left:0;right:0}`,
   html:svg(210,148,`<rect x="6" y="6" width="50" height="136" fill="${C.pan}"/>
    <path d="${shape(k,cx,cy,S*1.18)}" fill="none" stroke="${C.th}" stroke-width=".4" stroke-dasharray="1.7 1.15" stroke-linecap="round"/>
    <g stroke-width=".5" stroke-linecap="round">${st}</g>
@@ -94,7 +93,7 @@ function bordado(k,p){
    <g transform="translate(186.6 73.6) rotate(-3) scale(.88)"><path d="M0 0C0-.95 2-.95 4-.8L19 0 4 .8C2 .95 0 .95 0 0Z" fill="#8C8F98"/><path d="M1 0H3.6" stroke="#fff" stroke-width=".5" stroke-linecap="round"/></g>
    ${logo(cx,119,32,ROJO)}${logo(170,18,26,ROJO)}`)+
    `<div class="t">${p.titulo}</div><div class="m">${p.motivo}, 2026</div><div class="a">Para</div><div class="n fit">${p.nombre}</div><div class="x">${p.texto}</div><div class="f">${D.fecha}</div>${firmas()}
-   <div class="v"><h3>${V.titulo}</h3><div class="val">${V.valor}</div><div class="det">${p.titulo} 2026<br>${p.nombre}<br><br>${V.condicion}${datosVale()}</div></div>`}}
+   <div class="v"><h3>${V.titulo}</h3><div class="val">${V.valor}</div><div class="det">${p.titulo} 2026<br>${p.nombre}<br><br>${V.condicion}</div></div>`}}
 
 const OPC={'1-vestido':vestido,'2-destello':destello,'3-bordado':bordado};
 (async()=>{const out=path.join(__dirname,'salida');fs.mkdirSync(out,{recursive:true});const b=await chromium.launch(),pg=await b.newPage();
@@ -106,7 +105,7 @@ const OPC={'1-vestido':vestido,'2-destello':destello,'3-bordado':bordado};
   await pg.setContent(`<!doctype html><html lang="es"><meta charset="utf-8"><style>${FONTS}@page{size:${dim.w}mm ${dim.h}mm;margin:0}*{box-sizing:border-box;margin:0}body{margin:0;-webkit-print-color-adjust:exact}
    section{position:relative;width:${dim.w}mm;height:${dim.h}mm;overflow:hidden;break-after:page}section:last-child{break-after:auto}
    section>div{position:absolute;left:14mm;right:14mm}.bg{position:absolute;inset:0;display:block}.fit{white-space:nowrap}
-   .ctl{display:flex;gap:4mm;margin-top:2.6mm}.ln{display:flex;align-items:flex-end;flex:1;gap:1mm;white-space:nowrap}.ln i{flex:1;border-bottom:.2mm solid currentColor}.ln b{font-weight:500}
+   
    .firmas{display:flex;text-align:center}.firmas div{flex:1;border-top:.25mm solid currentColor;padding-top:1.2mm}</style>${pages}</html>`);
   await pg.evaluate(async()=>{await document.fonts.ready;for(const e of document.querySelectorAll('.fit')){let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>12)e.style.fontSize=(s-=.5)+'px'}});
   await pg.pdf({path:path.join(out,`opcion-${o}.pdf`),preferCSSPageSize:true,printBackground:true});}
