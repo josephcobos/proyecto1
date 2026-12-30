@@ -42,7 +42,7 @@ function vestido(k,p){
   return{w:148,h:210,css:`body{font-family:Jost;color:${C.ink};text-align:center}
   .t{top:74mm;font:400 10.2mm/1 Italiana}.m{top:85.5mm;font-size:3.4mm;color:${C.mot}}
   .a{top:92.8mm;font-size:3.3mm}.n{top:98.5mm;left:27mm;right:27mm;font:400 10mm/1.2 Italiana}
-  .x{top:113mm;left:27mm;right:27mm;font-size:3.55mm;line-height:1.42;text-wrap:balance}.f{top:135.5mm;font-size:3.3mm}
+  .x{top:${k=='corazon'?'112':'113'}mm;left:${k=='corazon'?'25':'27'}mm;right:${k=='corazon'?'25':'27'}mm;font-size:3.55mm;line-height:1.42;text-wrap:balance}.f{top:${k=='corazon'?'138.5':'135.5'}mm;font-size:3.3mm}
   .firmas{top:150mm;left:48mm;right:48mm;font-size:3.1mm}
   .v{top:164mm;left:21mm;right:21mm;display:flex;align-items:center;gap:5mm;height:29mm;text-align:left}
   .val{font:400 15.5mm/1 Jost;letter-spacing:-.4mm;color:${C.ink};white-space:nowrap;padding-top:7mm}.det{flex:1;font-size:3.15mm;line-height:1.4}.det h3{font:500 4.1mm/1.25 Jost}`,
@@ -61,12 +61,12 @@ function destello(k,p){
     const r1=e+(k=='corazon'&&i==0?5:2.3),r2=e*1.25+5+12.5*long*(.55+.45*e/S);r+=`<path d="M${n(cx+r1*Math.cos(a))} ${n(cy+r1*Math.sin(a))}L${n(cx+r2*Math.cos(a))} ${n(cy+r2*Math.sin(a))}" stroke-width="${i%6?.18:.34}"/>`}
   return{w:148,h:210,css:`body{font-family:Montserrat;color:${iv};text-align:center}
   .t{top:77mm;font:italic 400 11.4mm/1.1 Bodoni;color:${au}}.m{top:91mm;font-size:3.1mm}
-  .n{top:98mm;left:17mm;right:17mm;font:400 9mm/1.2 Bodoni}.x{top:112.5mm;left:24mm;right:24mm;font-size:3.1mm;line-height:1.5;text-wrap:balance}
-  .f{top:130.5mm;font-size:2.9mm}.firmas{top:151mm;left:48mm;right:48mm;font-size:2.9mm;color:${C.bg}}
+  .n{top:98mm;left:17mm;right:17mm;font:400 9mm/1.2 Bodoni}.x{top:${k=='corazon'?'111.5':'112.5'}mm;left:${k=='corazon'?'16':'24'}mm;right:${k=='corazon'?'16':'24'}mm;font-size:3.1mm;line-height:1.5;text-wrap:balance}
+  .f{top:${k=='corazon'?'133':'130.5'}mm;font-size:2.9mm}.firmas{top:151mm;left:48mm;right:48mm;font-size:2.9mm;color:${C.bg}}
   .v{top:167mm;left:6mm;right:6mm;height:37mm;display:flex;color:${C.bg};text-align:left;border:.35mm solid ${C.bg}}
   .val{width:58mm;background:${C.bg};color:${au};font:400 16mm/1 Bodoni;display:flex;flex-direction:column;gap:2mm;align-items:center;justify-content:center}
   .det{flex:1;padding:0 6mm;font-size:2.85mm;line-height:1.5;display:flex;flex-direction:column;justify-content:center}.det h3{font:italic 400 5.4mm/1.35 Bodoni}`,
-  html:svg(148,210,`<rect x="6" y="6" width="136" height="131" fill="${C.bg}"/><g stroke="${au}" stroke-linecap="round">${r}</g><path d="${shape(k,cx,cy,S)}" fill="${au}"/>
+  html:svg(148,210,`<rect x="6" y="6" width="136" height="${k=='corazon'?'134':'131'}" fill="${C.bg}"/><g stroke="${au}" stroke-linecap="round">${r}</g><path d="${shape(k,cx,cy,S)}" fill="${au}"/>
    <text x="${cx}" y="${cy+1.3}" text-anchor="middle" font-family="Bodoni" font-size="${k=='estrella'?3.5:4.6}" fill="${C.bg}">2026</text>${logo(24,12,24,iv)}${corteH(cut)}`)+
    `<div class="t">${p.titulo}</div><div class="m">${p.motivo}</div><div class="n fit">${p.nombre}</div><div class="x">${p.texto}</div><div class="f">${D.fecha}</div>${firmas()}
    <div class="v"><div class="val"><svg viewBox="0 0 24 6" style="width:24mm;height:6mm">${logo(12,0,24,iv)}</svg>${V.valor}</div><div class="det"><h3>${V.titulo}</h3><div>${p.titulo} 2026<br>${p.nombre}<br>${V.condicion}</div>${datosVale()}</div></div>`}}
@@ -82,7 +82,7 @@ function bordado(k,p){
   return{w:210,h:148,css:`body{font-family:DM;color:${ink}}
   .t{left:64mm;right:62mm;top:17mm;font:400 10.4mm/1.05 Fraunces;color:${C.tx}}.m{left:64mm;top:31mm;font-size:3.5mm}
   .a{left:64mm;top:51.5mm;font-size:3.4mm}.n{left:64mm;right:63mm;top:57mm;font:italic 400 9.4mm/1.25 Fraunces}
-  .x{left:64mm;right:64mm;top:80.5mm;font-size:3.45mm;line-height:1.48}.f{left:64mm;top:109mm;font-size:3.3mm}
+  .x{left:64mm;right:64mm;top:80.5mm;font-size:3.45mm;line-height:1.48}.f{left:64mm;top:${k=='corazon'?'116':'109'}mm;font-size:3.3mm}
   .firmas{top:131mm;left:64mm;right:92mm;font-size:3.1mm}
   .v{left:157mm;right:7mm;top:17mm;bottom:9mm;font-size:3.1mm;line-height:1.45}
   .v h3{position:absolute;top:13.5mm;font:400 5.4mm/1.2 Fraunces;color:${C.tx}}.val{position:absolute;top:33mm;font:400 17mm/1.1 Fraunces;color:${C.tx}}.det{position:absolute;top:65mm;left:0;right:0}.ctl{flex-direction:column;gap:3.5mm!important;margin-top:6mm!important}`,
