@@ -1,6 +1,8 @@
 {
   "fecha": "Cuenca, diciembre de 2026",
-  "firmas": ["Dirección", "Representante"],
+  "firmas": [
+    "Gerente General"
+  ],
   "premios": {
     "estrella": {
       "titulo": "Asesora Estrella",
@@ -14,5 +16,12 @@
       "motivo": "Elegida por sus compañeras",
       "texto": "Por la mano que das sin que te la pidan, por el ánimo que contagias y por hacer de Natigu un lugar al que da gusto llegar. Este reconocimiento nace de tu equipo."
     }
+  },
+  "vale": {
+    "titulo": "Vale de consumo",
+    "valor": "$100",
+    "condicion": "Válido en cualquiera de nuestras tiendas.",
+    "numero": "",
+    "vence": ""
   }
 }
