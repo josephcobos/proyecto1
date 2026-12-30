@@ -1,0 +1,18 @@
+{
+  "fecha": "Cuenca, diciembre de 2026",
+  "firmas": ["Dirección", "Representante"],
+  "premios": {
+    "estrella": {
+      "titulo": "Asesora Estrella",
+      "nombre": "Nombre y Apellido",
+      "motivo": "Mayor venta del año",
+      "texto": "Detrás de cada resultado hubo una clienta bien escuchada, una prenda bien elegida y un trabajo hecho con constancia. Gracias por llevar a Natigu tan alto."
+    },
+    "corazon": {
+      "titulo": "Corazón Natigu",
+      "nombre": "Nombre y Apellido",
+      "motivo": "Elegida por sus compañeras",
+      "texto": "Por la mano que das sin que te la pidan, por el ánimo que contagias y por hacer de Natigu un lugar al que da gusto llegar. Este reconocimiento nace de tu equipo."
+    }
+  }
+}
