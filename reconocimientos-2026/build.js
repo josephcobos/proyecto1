@@ -55,7 +55,8 @@ const bordado=marco=>(k,p)=>{
 
 const F=bordado('filete');
 // con nombres (datos.json) y con el nombre en blanco para escribirlo a mano
-const OPC={'reconocimientos-2026':F,'reconocimientos-2026-nombre-en-blanco':(k,p)=>F(k,{...p,nombre:''})};
+const sinTilde=t=>t.normalize('NFD').replace(/(?<![nN])[\u0300-\u036f]/g,'').normalize('NFC');
+const OPC={'reconocimientos-2026':F,'reconocimientos-2026-sin-tildes':(k,p)=>F(k,{...p,nombre:sinTilde(p.nombre)}),'reconocimientos-2026-nombre-en-blanco':(k,p)=>F(k,{...p,nombre:''})};
 (async()=>{const out=path.join(__dirname,'salida');fs.mkdirSync(out,{recursive:true});const b=await chromium.launch(),pg=await b.newPage();
  for(const[o,fn]of Object.entries(OPC)){let pages='',dim;
   // un PDF por opción, una página por premio (iframes no: se generan y se unen como secciones)
@@ -68,5 +69,10 @@ const OPC={'reconocimientos-2026':F,'reconocimientos-2026-nombre-en-blanco':(k,p
    
    .firmas{display:flex;text-align:center}.firmas div{flex:1;border-top:.25mm solid currentColor;padding-top:1.2mm}</style>${pages}</html>`);
   await pg.evaluate(async()=>{await document.fonts.ready;for(const e of document.querySelectorAll('.fit')){let s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>12)e.style.fontSize=(s-=.5)+'px'}});
-  await pg.pdf({path:path.join(out,`${o}.pdf`),preferCSSPageSize:true,printBackground:true});}
+  await pg.pdf({path:path.join(out,`${o}.pdf`),preferCSSPageSize:true,printBackground:true});
+  if(o.includes('blanco'))continue;
+  // A4 vertical: los dos A5 apilados, con guía de corte a la mitad (148,5 mm)
+  await pg.addStyleTag({content:`@page{size:210mm 297mm;margin:0}body{position:relative;width:210mm;height:297mm;overflow:hidden}section{position:absolute!important;left:0;break-after:auto!important}
+   section:nth-of-type(1){top:.25mm}section:nth-of-type(2){top:148.75mm}body::after{content:"";position:absolute;left:0;right:0;top:148.4mm;border-top:.2mm solid #b5b0b0}`});
+  await pg.pdf({path:path.join(out,o.replace('2026','2026-A4')+'.pdf'),preferCSSPageSize:true,printBackground:true});}
  await b.close()})();
